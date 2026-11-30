@@ -910,7 +910,7 @@
             $('share-panel').hidden = true;
             $('review').textContent = sharedAnswers ? 'View shared answers' : 'Review answers';
             $('result-list').replaceChildren();
-            for (const category of categories) {
+            for (const category of [...categories].sort((a, b) => scoreCategory(b.id, answers()) - scoreCategory(a.id, answers()))) {
                 const row = document.createElement('section');
                 row.className = 'result-row';
                 const content = document.createElement('div');
